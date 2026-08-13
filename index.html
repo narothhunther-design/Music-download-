@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSIC DOWNLOAD</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,sans-serif;color:#fff;
+  background:radial-gradient(circle at top,#35106b,#090018 65%);
+  min-height:100vh;padding:18px;
+}
+.app{max-width:700px;margin:auto}
+.hero{width:100%;border-radius:22px;display:block;box-shadow:0 0 30px #9b25ff55}
+h1{text-align:center;margin:18px 0 8px;font-size:30px}
+.sub{text-align:center;color:#d9bfff;margin-bottom:20px}
+.search{display:flex;gap:10px}
+.search input{
+  flex:1;padding:14px 16px;border:1px solid #a83cff;
+  border-radius:14px;background:#16052b;color:white;font-size:16px;outline:none
+}
+.search button,.download{
+  border:0;border-radius:14px;padding:13px 18px;
+  background:linear-gradient(135deg,#ff38d1,#7c3cff);
+  color:white;font-weight:bold;cursor:pointer
+}
+.card{
+  margin-top:16px;padding:16px;border:1px solid #9b3cff66;
+  border-radius:18px;background:#16052bcc;display:flex;align-items:center;gap:14px
+}
+.cover{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.info{flex:1}.title{font-weight:bold;font-size:17px}.artist{color:#bda9d4;font-size:13px;margin-top:5px}
+.download{white-space:nowrap}
+.note{text-align:center;color:#9f8dac;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="app">
+  <img class="hero" src="banner.png" alt="MUSIC DOWNLOAD">
+  <h1>🎵 MUSIC DOWNLOAD</h1>
+  <div class="sub">Search • Listen • Download • Enjoy</div>
+
+  <div class="search">
+    <input id="q" placeholder="Search for a song...">
+    <button onclick="searchSong()">Search</button>
+  </div>
+
+  <div id="results"></div>
+  <div class="note">Only download music that you have permission or rights to use.</div>
+</div>
+
+<script>
+const songs = [
+  {title:"Sample Song 01", artist:"Your Artist", file:""},
+  {title:"Sample Song 02", artist:"Your Artist", file:""}
+];
+
+function render(list){
+  const box=document.getElementById("results");
+  box.innerHTML="";
+  list.forEach(s=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+      <img class="cover" src="banner.png">
+      <div class="info">
+        <div class="title">${s.title}</div>
+        <div class="artist">${s.artist}</div>
+      </div>
+      <button class="download" onclick="downloadSong('${s.file}')">⬇ Download</button>`;
+    box.appendChild(card);
+  });
+}
+function searchSong(){
+  const q=document.getElementById("q").value.toLowerCase().trim();
+  render(q ? songs.filter(s=>(s.title+" "+s.artist).toLowerCase().includes(q)) : songs);
+}
+function downloadSong(file){
+  if(!file){ alert("Add your authorized MP3 file URL first."); return; }
+  window.location.href=file;
+}
+render(songs);
+</script>
+</body>
+</html>
